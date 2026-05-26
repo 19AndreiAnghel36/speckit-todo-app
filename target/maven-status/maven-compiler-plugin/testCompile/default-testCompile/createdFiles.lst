@@ -1,0 +1,3 @@
+com\example\todo\repository\TodoRepositoryTest.class
+com\example\todo\service\TodoServiceTest.class
+com\example\todo\controller\TodoControllerIntegrationTest.class

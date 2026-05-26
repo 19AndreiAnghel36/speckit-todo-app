@@ -1,50 +1,57 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: unversioned → 1.0.0
+- Modified principles: added Todo API-specific operational principles
+- Added sections: Technology Constraints, Development Workflow
+- Removed sections: none
+- Templates requiring updates: ✅ .specify/templates/plan-template.md (checked, no changes needed)
+                          ✅ .specify/templates/spec-template.md (checked, no changes needed)
+                          ⚠ .specify/templates/commands/ (absent, no command files found)
+- Follow-up TODOs: none
+-->
+
+# Todo List REST API Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Simple REST Design
+The API MUST follow clear REST semantics: resource-oriented endpoints, proper HTTP methods, and standard status codes.
+The service MUST use predictable Java and Spring Boot naming conventions for controllers, services, DTOs, and repository classes.
+This principle preserves maintainability and avoids framework-specific or over-engineered patterns.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. CRUD First
+The implementation MUST support the full todo lifecycle: Create, Read, Update, Delete.
+Each operation MUST validate incoming data, return explicit success or failure responses, and preserve a minimal domain model.
+Keeping CRUD behavior explicit prevents hidden workflows and supports easy client integration.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Explicit Contracts
+Request and response payloads MUST be defined as typed DTOs with clear field names and validation rules.
+The API contract MUST remain stable for the initial feature, with any breaking change documented and justified.
+This ensures interoperability for clients and avoids unclear or ad hoc JSON shapes.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Test Coverage
+Unit and integration tests MUST cover controller endpoints, service logic, repository persistence, and error conditions.
+The codebase MUST include tests for required CRUD flows and common failure scenarios such as invalid input and missing todo items.
+A test-backed API protects quality and gives confidence when the service evolves.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Spring Boot Conventions
+The project MUST use idiomatic Spring Boot structure, constructor injection, and annotation-driven configuration.
+Dependencies should be kept minimal; avoid premature complexity, custom framework plumbing, or unnecessary abstractions.
+This keeps the implementation simple and aligned with established Spring Boot best practices.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology Constraints
+The service MUST be built in Java using Spring Boot and should remain lightweight.
+Data storage MAY be in-memory or embedded for the initial version, but persistence must be structured to support later extension.
+No custom HTTP server frameworks or nonstandard libraries SHOULD replace Spring Boot defaults without clear justification.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+Development MUST start from a small working API surface and expand only as needed to support CRUD requirements.
+Changes to the API contract or validation rules MUST be documented in the feature spec and verified by tests.
+Code reviews MUST verify that naming conventions are consistent, controller/service boundaries are clear, and the API remains simple.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution defines the core quality expectations for the Todo List REST API feature.
+Amendments require a documented rationale, a version update, and confirmation that dependent plans or specs remain aligned.
+Every pull request MUST validate the implementation against the principles above and include tests for any new behavior.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-05-20 | **Last Amended**: 2026-05-20
