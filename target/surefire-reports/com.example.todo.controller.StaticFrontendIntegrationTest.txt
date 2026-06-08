@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.example.todo.controller.StaticFrontendIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.172 s -- in com.example.todo.controller.StaticFrontendIntegrationTest

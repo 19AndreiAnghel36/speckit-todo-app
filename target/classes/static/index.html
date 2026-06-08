@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo UI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-header">
+      <div>
+        <h1>Todo Manager</h1>
+        <p class="subtitle">A clean, browser-friendly todo UI for Chrome, Firefox, Opera, and Edge.</p>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="todo-form-card card">
+        <form id="todo-form" novalidate>
+          <label for="todo-title">Task title</label>
+          <input id="todo-title" name="title" type="text" placeholder="Add a new task" autocomplete="off" required>
+          <div class="form-actions">
+            <button type="submit" class="button primary-button rounded-button">Add Task</button>
+            <span id="form-error" class="form-error" aria-live="polite"></span>
+          </div>
+        </form>
+        <div id="status-message" class="status-message" aria-live="polite"></div>
+      </section>
+
+      <section class="todo-list-card card">
+        <div class="list-header">
+          <h2>Tasks</h2>
+          <button id="reload-button" class="button secondary-button rounded-button">Refresh</button>
+        </div>
+        <div id="todo-list" class="todo-list"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <p>No tasks yet. Add one to get started.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
