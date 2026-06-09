@@ -39,11 +39,30 @@ class StaticFrontendIntegrationTest {
     }
 
     @Test
+    void shouldServeNotebookMarkupInIndexHtml() throws Exception {
+        mockMvc.perform(get("/index.html"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("id=\"notebook-modal\"")))
+                .andExpect(content().string(containsString("Recommended")))
+                .andExpect(content().string(containsString("Blank page")));
+    }
+
+    @Test
     void shouldServeAppJsAndReferenceTodoEndpoint() throws Exception {
         mockMvc.perform(get("/app.js"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith("application/javascript"))
-                .andExpect(content().string(containsString("/todos")));
+                .andExpect(content().string(containsString("/todos")))
+                .andExpect(content().string(containsString("shopping")))
+                .andExpect(content().string(containsString("cumparaturi")));
+    }
+
+    @Test
+    void shouldServeAppJsWithShoppingOpenAction() throws Exception {
+        mockMvc.perform(get("/app.js"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith("application/javascript"))
+                .andExpect(content().string(containsString("Open")));
     }
 
     @Test

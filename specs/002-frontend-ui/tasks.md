@@ -48,7 +48,7 @@
 **Independent Test**: Use the UI to edit and delete tasks and verify that validation and error messaging appear.
 
 - [X] T013 [US2] Add edit and delete controls to each task item in `src/main/resources/static/index.html`
-- [X] T014 [US2] Implement task update and delete behavior in `src/main/resources/static/app.js` using `PUT /api/todos/{id}` and `DELETE /api/todos/{id}`
+- [X] T014 [US2] Implement task update and delete behavior in `src/main/resources/static/app.js` using `PUT /todos/{id}` and `DELETE /todos/{id}`
 - [X] T015 [P] [US2] Add inline validation and feedback UI elements to `src/main/resources/static/index.html`
 - [X] T016 [P] [US2] Implement validation, success messages, and error messages in `src/main/resources/static/app.js`
 - [X] T017 [P] [US2] Add styling for action buttons, hover states, and feedback banners in `src/main/resources/static/styles.css`

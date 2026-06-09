@@ -12,14 +12,14 @@
     <header class="app-header">
       <div>
         <h1>Todo Manager</h1>
-        <p class="subtitle">A clean, browser-friendly todo UI for Chrome, Firefox, Opera, and Edge.</p>
+        <p class="subtitle">My life friendly manager</p>
       </div>
     </header>
 
     <main class="content">
       <section class="todo-form-card card">
         <form id="todo-form" novalidate>
-          <label for="todo-title">Task title</label>
+          <label for="todo-title">Task Title</label>
           <input id="todo-title" name="title" type="text" placeholder="Add a new task" autocomplete="off" required>
           <div class="form-actions">
             <button type="submit" class="button primary-button rounded-button">Add Task</button>
@@ -40,6 +40,36 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <div id="notebook-modal" class="notebook-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="notebook-title">
+    <div class="notebook-modal">
+      <button id="notebook-close" class="notebook-close" type="button" aria-label="Close notebook">×</button>
+      <div class="notebook-header">
+        <h2 id="notebook-title">Shopping notebook</h2>
+        <p class="notebook-subtitle">A calm place for your shopping ideas.</p>
+      </div>
+      <div class="notebook-tabs" role="tablist" aria-label="Notebook sections">
+        <button class="notebook-tab active" type="button" data-tab="recommended" role="tab" aria-selected="true">Recommended</button>
+        <button class="notebook-tab" type="button" data-tab="blank-page" role="tab" aria-selected="false">Blank page</button>
+      </div>
+      <div class="notebook-panels">
+        <section id="recommended-panel" class="notebook-panel active" role="tabpanel">
+          <div id="category-list" class="category-list"></div>
+          <div id="recommendation-details" class="recommendation-details"></div>
+        </section>
+        <section id="blank-page-panel" class="notebook-panel" role="tabpanel">
+          <form id="notebook-product-form" class="notebook-product-form" novalidate>
+            <input id="notebook-product-input" name="product" type="text" placeholder="Add a product" autocomplete="off" required>
+            <button type="submit" class="button primary-button rounded-button">Add product</button>
+          </form>
+          <div id="notebook-product-list" class="notebook-product-list"></div>
+          <div id="notebook-product-empty" class="empty-state notebook-empty hidden">
+            <p>No products yet. Start by adding one.</p>
+          </div>
+        </section>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>

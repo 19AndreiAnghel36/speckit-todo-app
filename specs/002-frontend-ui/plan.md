@@ -1,38 +1,41 @@
 # Implementation Plan: Frontend UI
 
-**Branch**: `002-todo-frontend` | **Date**: 2026-06-08 | **Spec**: specs/002-frontend-ui/spec.md
+**Branch**: `[002-frontend-ui]` | **Date**: 2026-06-09 | **Spec**: [spec.md](spec.md)
 
-**Input**: Feature specification from `specs/002-frontend-ui/spec.md`
+**Input**: Feature specification from `/specs/002-frontend-ui/spec.md`
 
 ## Summary
 
-Build a browser-based frontend for the existing todo app that uses the requested palette (`#FCDC4D`, `#313D5A`, `#F0544F`, `#183642`, `#FDF0D5`) and rounded action buttons. The first version will be delivered as static frontend assets served by Spring Boot, leveraging the current REST CRUD API and minimizing new build tooling while targeting Chrome, Firefox, Opera, and Edge.
+Deliver a polished, browser-based todo frontend that uses the requested palette and rounded controls while consuming the existing Spring Boot CRUD API. The implementation stays lightweight and focuses on the core todo experience: list, create, edit, delete, validation, empty states, and clear feedback.
 
 ## Technical Context
 
-**Language/Version**: Java backend with static HTML/CSS/JavaScript frontend.
+**Language/Version**: Java 17, HTML, CSS, JavaScript
 
-**Primary Dependencies**: Spring Boot for backend hosting and static asset delivery; vanilla JavaScript for frontend interactivity.
+**Primary Dependencies**: Spring Boot 3.3.5, Maven, JUnit 5, MockMvc
 
-**Storage**: N/A for frontend; existing backend persistence remains unchanged.
+**Storage**: In-memory H2 via the existing Spring Boot backend
 
-**Testing**: JUnit/Spring Boot tests for backend contract and validation; browser-based functional verification for the new UI flows.
+**Testing**: Unit and integration tests with JUnit 5 and MockMvc
 
-**Target Platform**: Modern desktop and tablet web browsers.
+**Target Platform**: Modern desktop browsers including Chrome, Firefox, Opera, and Edge
 
-**Project Type**: Web application extending the existing Spring Boot service with a static client.
+**Project Type**: Web application
 
-**Performance Goals**: Keep frontend assets lightweight so page load and task actions are responsive in under 200ms on local development.
+**Performance Goals**: Responsive interaction for task list updates and form feedback without page reloads
 
-**Constraints**: Avoid introducing a separate frontend build toolchain for the initial version; implement UI as static files under `src/main/resources/static`.
+**Constraints**: Keep the frontend simple and static, preserve the current API contract, and avoid adding new backend endpoints for this feature
 
-**Scale/Scope**: Single-page todo UI implementing create/read/update/delete task flows, empty state handling, error feedback, and the requested visual theme.
+**Scale/Scope**: Single-page todo interface served from the existing Spring Boot application
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+*GATE: Must pass before implementation.*
 
-The frontend plan does not require backend API changes. It will consume the existing todo CRUD endpoints and preserve the current REST API contract. No constitution violations are identified because the design keeps the backend service simple and adds only a client-side presentation layer.
+- [x] The feature remains aligned with the existing Spring Boot REST API and lightweight frontend approach.
+- [x] The implementation uses the current todo CRUD endpoints without introducing unnecessary backend complexity.
+- [x] Tests cover controller, service, repository, and frontend-serving behavior.
+- [x] The UI remains focused on clear CRUD flows, accessible feedback, and browser compatibility.
 
 ## Project Structure
 
@@ -45,7 +48,6 @@ specs/002-frontend-ui/
 ├── data-model.md
 ├── quickstart.md
 ├── contracts/
-│   └── api-contract.md
 └── tasks.md
 ```
 
@@ -54,19 +56,24 @@ specs/002-frontend-ui/
 ```text
 src/
 ├── main/
-│   ├── java/com/example/todo/
-│   └── resources/
-│       ├── application.yml
-│       └── static/
-│           ├── index.html
-│           ├── styles.css
-│           └── app.js
-└── test/
-    └── java/com/example/todo/
+│   ├── java/com/example/todo
+│   │   ├── controller
+│   │   ├── dto
+│   │   ├── model
+│   │   ├── repository
+│   │   └── service
+│   └── resources/static
+│       ├── index.html
+│       ├── styles.css
+│       └── app.js
+└── test/java/com/example/todo
 ```
 
-**Structure Decision**: Use the current Spring Boot application as the host for the frontend. Add static assets under `src/main/resources/static` rather than introducing a separate frontend project. This keeps the feature lightweight and aligned with the existing repository structure.
+**Structure Decision**: Extend the existing Spring Boot application by serving a static frontend from the current resources directory and validating it through existing integration tests.
 
-## Complexity Tracking
+## Implementation Notes
 
-No constitution or architecture violations require justification for this feature. The chosen design is intentionally simple and avoids a second frontend stack.
+- The frontend will render the todo list from the existing `/todos` API.
+- The UI will use the requested palette across headers, cards, buttons, and feedback surfaces.
+- Validation, empty states, and error messaging will be handled in the browser layer with immediate feedback.
+- Browser compatibility testing will be covered by the existing static frontend integration checks and the standard HTML/CSS/JavaScript implementation.

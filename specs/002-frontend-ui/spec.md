@@ -78,6 +78,10 @@ A user wants the app to guide them if no tasks exist or if an operation fails.
 - **Todo item**: Represents a task with a title, status, and optional description that is displayed as part of the task list.
 - **User interface state**: Represents the current screen state, including loading, empty list, error, and success conditions.
 
+### Clarifications
+
+- This frontend iteration focuses on the todo title and completion state. Support for editing or displaying a description field is not required for the UI experience in this feature and remains out of scope unless a later iteration explicitly adds it.
+
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
